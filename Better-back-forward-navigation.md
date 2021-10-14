@@ -11,6 +11,14 @@ There is an extension called `Sensible back and forward navigation`, which is be
     "key": "ctrl+i",
     "command": "sensible-back-forward-navigation.goForward"
   },
+  {
+    "key": "alt+h",
+    "command": "-sensible-back-forward-navigation.goBack"
+  },
+  {
+    "key": "alt+l",
+    "command": "-sensible-back-forward-navigation.goForward"
+  },
 ```
 
 Better solutions appreciated. The back/forward is a thing that often gets in one's way. Related issue: https://github.com/71/dance/issues/200 .
