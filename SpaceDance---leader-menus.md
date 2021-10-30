@@ -2,7 +2,24 @@ This section covers options to create your own leader menus, ala [Spacemacs](htt
 
 ## which-key
 
-[which-key](https://github.com/VSpaceCode/vscode-which-key) is a menu system used by [VSpaceCode](https://github.com/VSpaceCode/VSpaceCode). This is an easy way to add a leader menu system to Dance. Just add this extension, and assign `whichkey.show` to a launching key.
+[which-key](https://github.com/VSpaceCode/vscode-which-key) is a menu system used by [VSpaceCode](https://github.com/VSpaceCode/VSpaceCode). This is an easy way to add a leader menu system to Dance. Just add this extension, and assign `whichkey.show` to a launching key. It provides a basic tree of menus. You can customize the menu as shown [here](https://vspacecode.github.io/docs/whichkey/#menu-customization). 
+
+The format for which-key menu descriptions are a little more verbose than Dance menu descriptions. Using which-key has some advantages:
+
+* Menus can include an option.
+* Menus can be conditional based on the current mode of the buffer, and most importantly...
+* Other people provide the testing and updates to the menu tree.
+
+## VSpaceCode menu tree
+
+VSpaceCode provides a deeper set of menus. You can include the entire tree by copying [this set](https://github.com/VSpaceCode/VSpaceCode/blob/b0485d3fc34990d40cce5deb77d9c9bd45f3b346/package.json#L157-L6410) of configuration lines (6000+ lines) into the following snippet in `settings.json`.
+
+```json
+   "whichkey.bindings": [
+       // paste here...
+   ],
+```
+This gives the entire VSpaceCode menu tree described [here](https://vspacecode.github.io/docs/default-keybindings). It works pretty nice, and it has icons. Some of the menu options require extensions ("kahole.magit", "jacobdufault.fuzzy-search", and "bodil.file-browser"). Some of the commands require VSCodeVim, and those would need to be redefined with Dance equivalents.
 
 ## Assigning the leader key
 
@@ -36,3 +53,7 @@ Which key do you assign the leader menu to? `space` is the obvious choice, but t
 ```
 
 This example also includes a global key for launching the main menu (F1).
+
+## Native Dance menus
+
+As described [here](https://github.com/71/dance/issues/196), there are a couple of ways to define a menu tree with Dance menus. 
