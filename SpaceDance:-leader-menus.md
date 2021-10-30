@@ -6,7 +6,7 @@ This section covers options to create your own leader menus, ala [Spacemacs](htt
 
 The format for which-key menu descriptions are a little more verbose than Dance menu descriptions. Using which-key has some advantages:
 
-* Menus can include an option.
+* Menus can include an icon.
 * Menus can be conditional based on the current mode of the buffer, and most importantly...
 * Other people provide the testing and updates to the menu tree.
 
