@@ -25,7 +25,7 @@ It's also possible to customize the styling of the which-key menus as shown [her
 
 ## Assigning the leader key
 
-Which key do you assign the leader menu to? `space` is the obvious choice, but the space key is a useful Kakoune / Dance key. That needs to be remapped if you want to use the space key as the main leader. Here is an example:
+Which key do you assign the leader menu to? `space` is the obvious choice, but the space key is a useful Kakoune / Dance key. That needs to be remapped if you want to use the space key as the main leader. Here is an example using the `'` key:
 
 ```json
       {
@@ -55,6 +55,16 @@ Which key do you assign the leader menu to? `space` is the obvious choice, but t
 ```
 
 This example also includes a global key for launching the main menu (F1).
+
+The `:` key is another good option for assigning `dance.selections.clear.secondary` instead of `space`. In the VSpaceCode menu, the replacement for `:` is to hit the spacebar twice (runs `workbench.action.showCommands`).
+
+```json
+      {
+        "key": "Shift+;",
+        "command": "dance.selections.clear.secondary",
+        "when": "!inputFocus || editorTextFocus && dance.mode == 'normal'"
+      },
+```
 
 ## Native Dance menus
 
