@@ -66,6 +66,22 @@ The `:` key is another good option for assigning `dance.selections.clear.seconda
       },
 ```
 
+Yet another option is to assign `dance.selections.clear.secondary` to `;` and move `dance.selections.reduce` from `;` to `:`.
+
+```json
+      {
+        "key": "Shift+;",
+        "when": "editorTextFocus && dance.mode == 'normal'",
+        "title": "Reduce selections to their cursor",
+        "command": "dance.selections.reduce"
+      },
+      {
+        "key": ";",
+        "command": "dance.selections.clear.secondary",
+        "when": "!inputFocus || editorTextFocus && dance.mode == 'normal'"
+      },
+```
+
 ## Native Dance menus
 
 As described [here](https://github.com/71/dance/issues/196), there are a couple of ways to define a menu tree with Dance menus. 
