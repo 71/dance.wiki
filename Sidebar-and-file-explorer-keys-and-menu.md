@@ -2,7 +2,7 @@ Here are some key definitions and a menu to aid with keyboard navigation on the 
 
 ## Key definitions
 
-Here are key definitions. Many are adapted from VSCodeVim from [here](https://github.com/VSCodeVim/Vim/blob/9712a7744a8500f7cbc0e2e40ca1e39bb1466ffc/package.json#L141-L200). The general `when`: `listFocus` entries are movement keys (h, j, k, l, ...). The `when`: `explorerViewletVisible` entries are specific to the file explorer. These can be used for file operations like copy, paste, delete, and so on. The space key launches a menu for these file operations. I couldn't find a way to select multiple files with API calls. 
+Here are key definitions. Many are adapted from VSCodeVim from [here](https://github.com/VSCodeVim/Vim/blob/9712a7744a8500f7cbc0e2e40ca1e39bb1466ffc/package.json#L141-L200). The general `when`: `listFocus` entries are movement keys (h, j, k, l, ...). The `when`: `explorerViewletVisible` entries are specific to the file explorer. These can be used for file operations like copy, paste, delete, and so on. The comma key launches a menu for these file operations.
 
 ```json
       {
@@ -41,6 +41,11 @@ Here are key definitions. Many are adapted from VSCodeVim from [here](https://gi
         "when": "listFocus && !inputFocus"
       },
       {
+        "key": "s",
+        "command": "list.toggleSelection",
+        "when": "listFocus && !inputFocus"
+      },
+      {
         "key": "shift+f",
         "command": "copyRelativeFilePath",
         "when": "listFocus && !inputFocus"
@@ -66,14 +71,14 @@ Here are key definitions. Many are adapted from VSCodeVim from [here](https://gi
         "when": "listFocus && !inputFocus"
       },    
       {
-        "key": "shift+G",
-        "command": "list.focusLast",
-        "when": "listFocus && !inputFocus"
-      },    
-      {
         "key": "escape",
         "command": "workbench.action.toggleSidebarVisibility",
-        "when": "listFocus && !inputFocus"
+        "when": "sideBarFocus && !inputFocus && !HasSelectionOrFocus"
+      },
+      {
+        "key": "escape",
+        "command": "list.clear",
+        "when": "listFocus && listHasSelectionOrFocus && !inputFocus"
       },
       {
         "key": "g g",
@@ -89,15 +94,26 @@ Here are key definitions. Many are adapted from VSCodeVim from [here](https://gi
         "key": "g j",
         "command": "list.focusLast",
         "when": "listFocus && !inputFocus"
-      },      {
+      },
+      {
         "key": "g h",
-        "command": "list.",
+        "command": "list.focusLast",
         "when": "listFocus && !inputFocus"
+      },
+      {
+        "key": "/",
+        "command": "list.toggleKeyboardNavigation",
+        "when": "listFocus && listSupportsKeyboardNavigation"
       },
       {
         "key": "y",
         "command": "filesExplorer.copy",
-        "y && filesExplorerFocus && !explorerResourceIsRoot && !inputFocus"
+        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !inputFocus"
+      },
+      {
+        "key": "x",
+        "command": "filesExplorer.cut",
+        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !inputFocus"
       },
       {
         "key": "p",
@@ -115,16 +131,20 @@ Here are key definitions. Many are adapted from VSCodeVim from [here](https://gi
         "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
       },
       {
-        "key": "space",
+        "key": "shift+o",
+        "command": "explorer.openAndPassFocus",
+        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !inputFocus"
+      },
+      {
+        "key": "v",
+        "command": "filesExplorer.openFilePreserveFocus",
+        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !inputFocus"
+      },
+      {
+        "key": ",",
         "command": "dance.openMenu",
         "args": { "input": "file-explorer" },
         "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
-      },
-      
-      {
-        "key": "/",
-        "command": "list.toggleKeyboardNavigation",
-        "when": "listFocus && listSupportsKeyboardNavigation"
       },
 ```
 
@@ -139,8 +159,11 @@ Here is a Dance menu for use in the file explorer sidebar (defined in `settings.
                 "p": { "text": "Paste file", "command": "filesExplorer.paste" },
                 "c": { "text": "Rename file", "command": "renameFile" },
                 "d": { "text": "Delete file", "command": "moveFileToTrash" },
+                "x": { "text": "Cut file", "command": "filesExplorer.cut" },
                 "r": { "text": "Reveal in file explorer", "command": "revealFileInOS" },
                 "o": { "text": "Open with...", "command": "explorer.openWith" },
+                "O": { "text": "Open", "command": "explorer.openAndPassFocus" },
+                "v": { "text": "View", "command": "filesExplorer.openFilePreserveFocus" },
                 "f": { "text": "Copy file path", "command": "copyFilePath" },
                 "F": { "text": "Copy relative file path", "command": "copyRelativeFilePath" },
                 "n": { "text": "New folder", "command": "explorer.newFile" },
