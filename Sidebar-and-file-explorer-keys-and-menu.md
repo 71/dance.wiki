@@ -2,7 +2,7 @@ Here are some key definitions and a menu to aid with keyboard navigation on the 
 
 ## Key definitions
 
-Here are key definitions. Many are adapted from VSCodeVim from [here](https://github.com/VSCodeVim/Vim/blob/9712a7744a8500f7cbc0e2e40ca1e39bb1466ffc/package.json#L141-L200). The general `when`: `listFocus` entries are movement keys (h, j, k, l, ...). The `when`: `explorerViewletVisible` entries are specific to the file explorer. These can be used for file operations like copy, paste, delete, and so on. The comma key launches a menu for these file operations.
+Here are key definitions. Many are adapted from VSCodeVim from [here](https://github.com/VSCodeVim/Vim/blob/9712a7744a8500f7cbc0e2e40ca1e39bb1466ffc/package.json#L141-L200). The general `when`: `listFocus` entries are movement keys (h, j, k, l, ...). The `when`: `explorerViewletVisible` entries are specific to the file explorer. These can be used for file operations like copy, paste, delete, and so on. The `,` or `m` keys launch a menu for these file operations.
 
 ```json
       {
@@ -146,6 +146,13 @@ Here are key definitions. Many are adapted from VSCodeVim from [here](https://gi
         "args": { "input": "file-explorer" },
         "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
       },
+      {
+        "key": "m",
+        "command": "dance.openMenu",
+        "args": { "input": "file-explorer" },
+        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
+      },
+
 ```
 
 ## File explorer menu
