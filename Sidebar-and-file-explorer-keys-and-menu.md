@@ -167,7 +167,7 @@ Here is a Dance menu for use in the file explorer sidebar (defined in `settings.
                 "f": { "text": "Copy file path", "command": "copyFilePath" },
                 "F": { "text": "Copy relative file path", "command": "copyRelativeFilePath" },
                 "n": { "text": "New folder", "command": "explorer.newFile" },
-                "N": { "text": "New folder", "command": "explorer.newFolder" },
+                "N": { "text": "New file", "command": "explorer.newFolder" },
             }
         },
 ```
