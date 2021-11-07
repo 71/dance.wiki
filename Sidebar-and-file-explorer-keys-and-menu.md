@@ -154,6 +154,12 @@ Here are key definitions. Many are adapted from VSCodeVim from [here](https://gi
       },
 
 ```
+For these keybindings to work right, you need the following in `settings.json`:
+
+```json
+    "workbench.list.automaticKeyboardNavigation": false,
+```
+
 
 ## File explorer menu
 
