@@ -67,6 +67,12 @@ Which key do you assign the leader menu to? `space` is the obvious choice, but t
 
 This example also includes a global key for launching the main menu (F1). It also binds the `,` key to the `space`-`m` menu, the mode-specific menu.
 
+If you want `F1` to work in terminals, you also need the following in `settings.json`:
+
+```json
+    "terminal.integrated.commandsToSkipShell": ["whichkey.show"],
+```
+
 The `:` key is another good option for assigning `dance.selections.clear.secondary` instead of `space`. In the VSpaceCode menu, the replacement for `:` is to hit the spacebar twice (runs `workbench.action.showCommands`).
 
 ```json
