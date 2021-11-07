@@ -30,9 +30,14 @@ Here is an option for a global window menu. This is adapted from the window menu
 ```
 To define a trigger key globally, use the following in `keybindings.json`:
 ```json
-      {
+    {
         "key": "ctrl+w",
         "command": "dance.openMenu",
         "args": { "input": "window" },
-      },
+    },
+```
+If you want this global key to work in terminals, you also need the following in `settings.json`:
+
+```json
+    "terminal.integrated.commandsToSkipShell": ["dance.openMenu"],
 ```
