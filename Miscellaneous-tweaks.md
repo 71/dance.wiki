@@ -6,12 +6,12 @@ With line wrapping, `j` and `k` provide movement between lines. It's nice to be 
     {
         "key": "j",
         "command": "cursorDown",
-        "when": "!inputFocus || editorTextFocus && dance.mode == 'normal' && editorWordWrap"
+        "when": "editorTextFocus && dance.mode == 'normal' && editorWordWrap"
     },
     {
         "key": "k",
         "command": "cursorUp",
-        "when": "!inputFocus || editorTextFocus && dance.mode == 'normal' && editorWordWrap"
+        "when": "editorTextFocus && dance.mode == 'normal' && editorWordWrap"
     },
 ```
 This is adapted from a similar [issue](https://github.com/VSCodeVim/Vim/pull/3623) with VSCodeVim. Line wrapping is especially common in Markdown files. The downside with this is that you lose Dance features. Moving by ten lines with `10k` doesn't work. `shift-j/k` work differently.
