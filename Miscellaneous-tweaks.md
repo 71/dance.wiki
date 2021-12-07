@@ -14,4 +14,4 @@ With line wrapping, `j` and `k` provide movement between lines. It's nice to be 
         "when": "!inputFocus || editorTextFocus && dance.mode == 'normal' && editorWordWrap"
     },
 ```
-This is adapted from a similar [issue](https://github.com/VSCodeVim/Vim/pull/3623) with VSCodeVim. Line wrapping is especially common in Markdown files.
+This is adapted from a similar [issue](https://github.com/VSCodeVim/Vim/pull/3623) with VSCodeVim. Line wrapping is especially common in Markdown files. The downside with this is that you lose Dance features like moving by ten lines with `10k`.
