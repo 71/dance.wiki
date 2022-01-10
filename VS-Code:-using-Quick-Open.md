@@ -13,4 +13,4 @@ Instead of using these commands, it is possible to open the [Quick Open](https:/
 }
 ```
 
-To find more available prefixes, you can [search the VS Code repository](https://sourcegraph.com/search?q=extends+PickerQuickAccessProvider+-f:test.ts$+repo:github.com/microsoft/vscode).
+To find more available prefixes, you can open the Quick Open menu and type `?`.
