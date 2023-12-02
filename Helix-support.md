@@ -77,4 +77,4 @@ https://github.com/71/vscode-tree-sitter-api/releases)) is installed.
 
 ## Other differences
 
-- Helix uses the "old" definition of [`x`](https://docs.helix-editor.com/keymap.html#selection-manipulation) (and co.), while Dance uses the new one. Refer to these issues for more information: https://github.com/helix-editor/helix/issues/165, https://github.com/71/dance/issues/319.
+- Helix uses the "old" definition of [`x`](https://docs.helix-editor.com/keymap.html#selection-manipulation) (and co.), while Dance uses the new one. Refer to these issues for more information: https://github.com/helix-editor/helix/issues/165, https://github.com/71/dance/issues/319, https://github.com/71/dance/issues/281.
